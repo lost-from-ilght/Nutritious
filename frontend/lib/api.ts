@@ -119,6 +119,7 @@ export const userApi = {
         tier: number;
         agentAvatar?: string | null;
         hasGroqKey?: boolean;
+        aiPreference?: string;
         calorieGoal: number;
         heightCm?: number | null;
         currentWeightKg?: number | null;
@@ -151,6 +152,7 @@ export const userApi = {
     goalType?: string;
     agentAvatar?: string;
     groqApiKey?: string;
+    aiPreference?: string;
   }) => {
     return apiRequest<{ message: string; user: any }>('/api/user/profile', {
       method: 'PUT',

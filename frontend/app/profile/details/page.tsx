@@ -33,6 +33,7 @@ export default function PersonalDetailsPage() {
     activityLevel:    'sedentary',
     goalType:         'lose',
     groqApiKey:       '',
+    aiPreference:     'gemini',
   });
 
   // Estimated calorie goal preview (client-side Mifflin-St Jeor)
@@ -69,6 +70,7 @@ export default function PersonalDetailsPage() {
         activityLevel:   u.activityLevel   ?? 'sedentary',
         goalType:        u.goalType        ?? 'lose',
         groqApiKey:      '', // we don't fetch the actual key, just keep it empty on load
+        aiPreference:    u.aiPreference    ?? 'gemini',
       });
     }).catch(console.error)
       .finally(() => setLoading(false));
@@ -91,6 +93,7 @@ export default function PersonalDetailsPage() {
         activityLevel:   form.activityLevel   || undefined,
         goalType:        form.goalType        || undefined,
         groqApiKey:      form.groqApiKey      || undefined,
+        aiPreference:    form.aiPreference    || undefined,
       } as any);
       setSaved(true);
       setTimeout(() => { setSaved(false); router.push('/profile'); }, 1200);
@@ -208,11 +211,38 @@ export default function PersonalDetailsPage() {
             </div>
           </section>
 
-          {/* API Settings */}
+          {/* AI Settings */}
           <section className="space-y-4">
-            <h2 className="text-xs font-semibold text-primary uppercase tracking-wider">API Settings</h2>
+            <h2 className="text-xs font-semibold text-primary uppercase tracking-wider">AI Settings</h2>
+            
             <div className="space-y-2">
-              <label className="text-sm text-gray-400">Groq API Key (Optional)</label>
+              <label className="text-sm text-gray-400">AI Provider</label>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setForm(f => ({ ...f, aiPreference: 'gemini' }))}
+                  className={`flex-1 p-3 rounded-xl border text-sm font-medium transition-all ${
+                    form.aiPreference === 'gemini'
+                      ? 'bg-primary text-black border-primary'
+                      : 'bg-[#1A1A1A] text-gray-400 border-white/5 hover:bg-white/5'
+                  }`}
+                >
+                  Gemini
+                </button>
+                <button
+                  onClick={() => setForm(f => ({ ...f, aiPreference: 'groq' }))}
+                  className={`flex-1 p-3 rounded-xl border text-sm font-medium transition-all ${
+                    form.aiPreference === 'groq'
+                      ? 'bg-primary text-black border-primary'
+                      : 'bg-[#1A1A1A] text-gray-400 border-white/5 hover:bg-white/5'
+                  }`}
+                >
+                  Groq
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-2 mt-4">
+              <label className="text-sm text-gray-400">Custom Groq API Key (Optional)</label>
               <input
                 type="password"
                 value={form.groqApiKey}

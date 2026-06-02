@@ -17,12 +17,12 @@ export function AddEntryModal({ isOpen, onClose, onSuccess }: AddEntryModalProps
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [hasGroqKey, setHasGroqKey] = useState<boolean | null>(null);
+    const [aiPreference, setAiPreference] = useState<string | null>(null);
     const [rankUpData, setRankUpData] = useState<{ rank: string; tier: number } | null>(null);
 
     useEffect(() => {
         if (isOpen) {
-            userApi.getProfile().then(res => setHasGroqKey(!!res.user.hasGroqKey)).catch(() => setHasGroqKey(false));
+            userApi.getProfile().then(res => setAiPreference(res.user.aiPreference || 'gemini')).catch(() => setAiPreference('gemini'));
         }
     }, [isOpen]);
 
@@ -93,10 +93,10 @@ export function AddEntryModal({ isOpen, onClose, onSuccess }: AddEntryModalProps
                         </div>
                     )}
 
-                    {hasGroqKey !== null && (
+                    {aiPreference !== null && (
                         <div className="flex justify-end mb-2">
-                            <span className={`text-[10px] uppercase font-bold tracking-widest px-2 py-1 clip-card-sm ${hasGroqKey ? 'bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/30' : 'bg-[var(--cyan)]/20 text-[var(--cyan)] border border-[var(--cyan)]/30'}`}>
-                                Using {hasGroqKey ? 'Groq (Personal)' : 'Gemini (Default)'}
+                            <span className={`text-[10px] uppercase font-bold tracking-widest px-2 py-1 clip-card-sm ${aiPreference === 'groq' ? 'bg-[var(--primary)]/20 text-[var(--primary)] border border-[var(--primary)]/30' : 'bg-[var(--cyan)]/20 text-[var(--cyan)] border border-[var(--cyan)]/30'}`}>
+                                Using {aiPreference === 'groq' ? 'Groq' : 'Gemini'}
                             </span>
                         </div>
                     )}

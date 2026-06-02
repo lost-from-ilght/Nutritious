@@ -43,6 +43,7 @@ function ProfileContent() {
 
   const getRankImage = (r: string, t: number) => {
     if (!r || r === 'UNRANKED') return '/ranks/Iron_1_Rank.png';
+    if (r === 'PLASTIC') return `/ranks/PLASTIC_${t}.png`;
     if (r === 'RADIANT') return '/ranks/Radiant_Rank.png';
     const formattedRank = r.charAt(0) + r.slice(1).toLowerCase();
     return `/ranks/${formattedRank}_${t}_Rank.png`;

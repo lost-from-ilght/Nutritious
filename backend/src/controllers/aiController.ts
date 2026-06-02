@@ -21,11 +21,17 @@ export const processEntry = async (req: Request, res: Response) => {
   try {
     const user = await prisma.user.findUnique({
       where: { id: userId },
-      select: { groqApiKey: true },
+      select: { groqApiKey: true, aiPreference: true },
     });
 
-    // 2. Process with AI (falls back to Gemini if groqApiKey is missing)
-    const result = await processAIEntry(text, user?.groqApiKey || null);
+    // Determine the key to use based on preference
+    let activeGroqKey: string | null = null;
+    if (user?.aiPreference === 'groq') {
+      activeGroqKey = user.groqApiKey || process.env.GROQ_API_KEY || null;
+    }
+
+    // 2. Process with AI (falls back to Gemini if activeGroqKey is null)
+    const result = await processAIEntry(text, activeGroqKey);
     const { type, data } = result;
 
     let savedEntry;

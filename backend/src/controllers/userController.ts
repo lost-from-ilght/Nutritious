@@ -43,6 +43,7 @@ export const getProfile = async (req: Request, res: Response) => {
       targetWeightKg: true,
       activityLevel: true,
       goalType: true,
+      aiPreference: true,
     },
   });
 
@@ -64,6 +65,7 @@ export const getProfile = async (req: Request, res: Response) => {
       ...user,
       groqApiKey: undefined,
       hasGroqKey: !!user.groqApiKey,
+      aiPreference: user.aiPreference,
       streak: {
         current: streak.currentStreak,
         longest: streak.longestStreak,
@@ -83,7 +85,7 @@ export const getProfile = async (req: Request, res: Response) => {
 export const updateProfile = async (req: Request, res: Response) => {
   const userId = req.userId!;
   const {
-    name, avatarUrl, agentAvatar, groqApiKey, calorieGoal,
+    name, avatarUrl, agentAvatar, groqApiKey, aiPreference, calorieGoal,
     age, gender, heightCm, currentWeightKg, targetWeightKg,
     activityLevel, goalType,
   } = req.body;
@@ -100,6 +102,7 @@ export const updateProfile = async (req: Request, res: Response) => {
   if (targetWeightKg   !== undefined) updateData.targetWeightKg   = Number(targetWeightKg);
   if (activityLevel    !== undefined) updateData.activityLevel    = activityLevel;
   if (goalType         !== undefined) updateData.goalType         = goalType;
+  if (aiPreference     !== undefined) updateData.aiPreference     = aiPreference;
 
   // Fetch current user to fill in any missing fields for TDEE calc
   const current = await prisma.user.findUnique({
@@ -133,7 +136,7 @@ export const updateProfile = async (req: Request, res: Response) => {
       id: true, name: true, email: true, avatarUrl: true,
       calorieGoal: true, age: true, gender: true,
       heightCm: true, currentWeightKg: true, targetWeightKg: true,
-      activityLevel: true, goalType: true,
+      activityLevel: true, goalType: true, aiPreference: true,
     },
   });
 

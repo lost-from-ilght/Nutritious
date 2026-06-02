@@ -6,7 +6,7 @@
  * Calculate net calories (consumed - burned)
  */
 export const calculateNetCalories = (consumed: number, burned: number): number => {
-  return consumed - burned;
+  return consumed;
 };
 
 /**

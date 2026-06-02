@@ -49,7 +49,11 @@ Return ONLY the JSON object, no other text.`;
       content = response.choices[0].message.content;
     } else {
       // Fallback to Gemini
-      const ai = new GoogleGenAI({ apiKey: 'AIzaSyDN8Naxo4mrtJ_lNv03hETRwrsLNJnbKZM' });
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        throw new Error('GEMINI_API_KEY environment variable is not set');
+      }
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
         contents: prompt,

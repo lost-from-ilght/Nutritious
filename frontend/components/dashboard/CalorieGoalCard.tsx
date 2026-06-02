@@ -12,7 +12,7 @@ interface CalorieGoalCardProps {
 }
 
 export function CalorieGoalCard({ consumed, goal, burned = 0, deficit }: CalorieGoalCardProps) {
-  const net = consumed - burned;
+  const net = consumed;
   const pct = Math.min(100, goal > 0 ? (net / goal) * 100 : 0);
   const remaining = goal - net;
   const isOver = remaining < 0;

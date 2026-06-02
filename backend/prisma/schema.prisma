@@ -24,6 +24,7 @@ model User {
   
   // API Keys
   groqApiKey  String?  @map("groq_api_key")
+  aiPreference String  @default("gemini") @map("ai_preference")
   
   // Valorant Rank & RR fields
   totalRR        Int      @default(10) @map("total_rr")
